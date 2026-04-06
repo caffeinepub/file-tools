@@ -1,0 +1,215 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "File Tools Application - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create homepage displaying grid of available file tool operations",
+      "acceptanceCriteria": [
+        "Homepage displays at least 5 different file tool categories",
+        "Each tool category is clearly labeled with an icon and description",
+        "Tools are organized in a visually clear grid or list layout"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "create",
+          "description": "Create homepage component that displays a grid of file tool cards. Include cards for image resizing, format conversion, file compression, PDF operations, and text utilities. Each card shows the generated tool icon (frontend/public/assets/generated/icon-resize.dim_128x128.png, icon-convert.dim_128x128.png, icon-compress.dim_128x128.png), title, and description. Use the hero background image (frontend/public/assets/generated/hero-bg.dim_1920x600.png) in the hero section. Implement navigation to tool-specific pages when cards are clicked."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for the Home page at path '/' using React Router. Import and register the Home component in the routing configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement drag-and-drop and browse file upload functionality",
+      "acceptanceCriteria": [
+        "Users can drag and drop files into a designated upload area",
+        "Users can click to browse and select files from their file system",
+        "Upload area provides visual feedback during drag-over state",
+        "Selected files are displayed with filename and size information"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FileUpload.tsx",
+          "operation": "create",
+          "description": "Create reusable FileUpload component with drag-and-drop zone and file browser button. Handle dragover, dragleave, and drop events with visual feedback styling. Display selected file information (name, size, type). Accept file input through hidden input element triggered by button click. Emit selected file data to parent component via callback prop."
+        },
+        {
+          "path": "frontend/src/hooks/useFileUpload.ts",
+          "operation": "create",
+          "description": "Create custom hook to manage file upload state and logic. Handle file selection, validation, and upload progress tracking. Use ExternalBlob from blob-storage component (verify component usage instructions). Call backend uploadFile method with ExternalBlob and filename, track upload progress using withUploadProgress method, return fileId on success."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement image resizing tool with custom and predefined dimensions",
+      "acceptanceCriteria": [
+        "Users can upload image files (PNG, JPEG, WebP)",
+        "Users can specify custom width and height",
+        "Predefined size options are available (e.g., 100x100, 800x600, 1920x1080)",
+        "Resized images can be downloaded",
+        "Original aspect ratio can be maintained or custom ratio applied"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ImageResize.tsx",
+          "operation": "create",
+          "description": "Create image resize tool page. Use FileUpload component for image selection (PNG, JPEG, WebP only). Display predefined size buttons (100x100 thumbnail, 800x600 small, 1920x1080 large) and custom width/height inputs. Include aspect ratio lock toggle. Call backend resizeImage method with fileId, width, and height. Display preview of resized image using ExternalBlob getDirectURL method (verify blob-storage component usage instructions). Show download button when processing completes. Display the generated icon-resize.dim_128x128.png from frontend/public/assets/generated/ as the tool header icon."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ImageResize page at path '/tools/resize'. Import and register the ImageResize component in the routing configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create file format conversion tool for image formats",
+      "acceptanceCriteria": [
+        "Users can upload source files",
+        "Users can select target format from dropdown",
+        "Conversion processes the file and produces downloadable output",
+        "Supported formats include PNG, JPEG, and WebP for images"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/FormatConversion.tsx",
+          "operation": "create",
+          "description": "Create format conversion tool page. Use FileUpload component for file selection. Display dropdown with target format options (PNG, JPEG, WebP). Show source format detection from uploaded file. Call backend convertFormat method with fileId and selected format string. Display converted file preview using ExternalBlob getDirectURL method (verify blob-storage component usage instructions). Show download button for converted file. Display the generated icon-convert.dim_128x128.png from frontend/public/assets/generated/ as the tool header icon."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for FormatConversion page at path '/tools/convert'. Import and register the FormatConversion component in the routing configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement file compression tool with quality control",
+      "acceptanceCriteria": [
+        "Users can upload files to compress",
+        "Users can select compression level or quality percentage",
+        "Compressed file shows size reduction percentage",
+        "Compressed files can be downloaded",
+        "Original and compressed file sizes are displayed for comparison"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/FileCompression.tsx",
+          "operation": "create",
+          "description": "Create file compression tool page. Use FileUpload component for file selection. Display quality slider (0-100%). Store original file size from upload. Call backend compressFile method with fileId. Retrieve compressed file size from ExternalBlob (verify blob-storage component usage instructions). Calculate and display size reduction percentage. Show before/after size comparison. Provide download button for compressed file using ExternalBlob getDirectURL method. Display the generated icon-compress.dim_128x128.png from frontend/public/assets/generated/ as the tool header icon."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for FileCompression page at path '/tools/compress'. Import and register the FileCompression component in the routing configuration."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Display file metadata and properties after upload",
+      "acceptanceCriteria": [
+        "File metadata is displayed after upload",
+        "Image files show width and height dimensions",
+        "File size is shown in appropriate units (KB, MB)",
+        "Timestamp shows when file was uploaded"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/FileMetadata.tsx",
+          "operation": "create",
+          "description": "Create FileMetadata component to display file properties. Accept file data props (filename, size, type, dimensions, timestamp). Format file size in KB/MB units. Extract and display image dimensions for image files using browser Image API. Format timestamp as readable date/time. Use card layout with labeled property rows."
+        },
+        {
+          "path": "frontend/src/pages/ImageResize.tsx",
+          "operation": "modify",
+          "description": "Add FileMetadata component to display uploaded image properties after file selection. Pass file information from upload state to the component."
+        },
+        {
+          "path": "frontend/src/pages/FormatConversion.tsx",
+          "operation": "modify",
+          "description": "Add FileMetadata component to display uploaded file properties after file selection. Pass file information from upload state to the component."
+        },
+        {
+          "path": "frontend/src/pages/FileCompression.tsx",
+          "operation": "modify",
+          "description": "Add FileMetadata component to display uploaded file properties after file selection. Pass file information from upload state to the component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement download functionality for processed files",
+      "acceptanceCriteria": [
+        "Download button is available after file processing",
+        "Downloaded files have descriptive filenames indicating the operation performed",
+        "Files download with correct MIME type",
+        "Download initiates immediately when button is clicked"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DownloadButton.tsx",
+          "operation": "create",
+          "description": "Create DownloadButton component that accepts ExternalBlob, suggested filename, and operation type as props. Use ExternalBlob getDirectURL method (verify blob-storage component usage instructions) to create download link. Generate descriptive filename incorporating operation type (e.g., 'resized_', 'converted_', 'compressed_') and original filename. Trigger download via programmatic anchor click with download attribute and appropriate MIME type. Show loading state during download preparation."
+        },
+        {
+          "path": "frontend/src/pages/ImageResize.tsx",
+          "operation": "modify",
+          "description": "Add DownloadButton component that becomes visible after successful resize operation. Pass the resized ExternalBlob and generate filename with 'resized_' prefix and dimension suffix."
+        },
+        {
+          "path": "frontend/src/pages/FormatConversion.tsx",
+          "operation": "modify",
+          "description": "Add DownloadButton component that becomes visible after successful format conversion. Pass the converted ExternalBlob and generate filename with 'converted_' prefix and new format extension."
+        },
+        {
+          "path": "frontend/src/pages/FileCompression.tsx",
+          "operation": "modify",
+          "description": "Add DownloadButton component that becomes visible after successful compression. Pass the compressed ExternalBlob and generate filename with 'compressed_' prefix."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Create visually engaging interface with modern tool-focused design theme",
+      "acceptanceCriteria": [
+        "Interface uses a cohesive color palette with warm amber and teal accents",
+        "Typography is clean and legible with appropriate hierarchy",
+        "Layout uses geometric shapes and modern design patterns",
+        "Design conveys a sense of utility and technical precision",
+        "Visual style is consistent across all pages and components"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define color palette with warm amber (#F59E0B, #FCD34D) and teal (#14B8A6, #2DD4BF) CSS custom properties. Set up typography scale with clean sans-serif font stack. Add utility classes for geometric shapes (rounded corners, borders) and gradient backgrounds. Ensure consistent spacing and sizing variables. Apply base styles for tool-focused aesthetic with precision and utility emphasis."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with custom amber and teal color shades. Configure typography plugin for clean hierarchy. Add custom utilities for geometric patterns and tool-specific design elements. Set up gradient configurations for amber-to-teal transitions. Ensure configuration supports modern, technical precision aesthetic throughout the application."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create Layout component wrapper with consistent header, navigation, and footer. Apply geometric design patterns and color scheme. Include navigation links to tool pages. Use the generated hero background image (frontend/public/assets/generated/hero-bg.dim_1920x600.png) in the header section. Ensure consistent spacing and layout structure across all pages. Apply amber and teal accent colors to interactive elements."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all routes with the Layout component to ensure consistent design theme across the application. Apply the layout to all tool pages and homepage."
+        }
+      ]
+    }
+  ]
+}

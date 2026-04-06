@@ -1,0 +1,23 @@
+{
+  "backend/main.mo": "Main Motoko actor implementing file storage with upload, download, resize, format conversion, compression endpoints, and cleanup functionality using blob storage and in-memory file map.",
+  "feature_evidence.json": "Feature evidence report documenting implemented features including homepage grid, file upload, image resizing, format conversion, and file compression with associated files, components, and test IDs.",
+  "frontend-file-summaries.txt": "JSON-formatted summaries of all frontend source files describing routing, hooks, pages, components, and styling configuration.",
+  "frontend/index.css": "Tailwind CSS configuration with OKLCH color system defining design tokens for light and dark modes using custom CSS variables.",
+  "frontend/index.html": "HTML entry point with root div and module script reference to main.tsx for the File Tools application.",
+  "frontend/src/App.tsx": "TanStack Router configuration defining routes for home, resize, convert, and compress pages wrapped in shared Layout component.",
+  "frontend/src/components/DownloadButton.tsx": "Reusable download button component that triggers file downloads from ExternalBlob with operation-specific labeling.",
+  "frontend/src/components/FileMetadata.tsx": "Card component displaying file information including name, size, dimensions (for images), and last modified date with icons.",
+  "frontend/src/components/FileUpload.tsx": "Drag-and-drop file upload component with visual feedback, file browser button, upload progress display, and selected file information.",
+  "frontend/src/components/Layout.tsx": "Shared layout component with header navigation, File Tools branding with gradient styling, and footer with caffeine.ai attribution link.",
+  "frontend/src/hooks/useActor.ts": "React hook that creates and manages an authenticated or anonymous backend actor using Internet Identity, invalidating dependent queries when the actor changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "React context provider and hook for Internet Identity authentication, managing login/logout state, identity persistence, and delegation validation with configurable AuthClient options.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including file upload, image resize, format conversion, compression, and download with automatic cache invalidation.",
+  "frontend/src/index.css": "Tailwind CSS configuration with custom CSS variables for light/dark themes, defining color schemes including amber and teal accent colors for the application.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query client and Internet Identity provider, then renders the root App component.",
+  "frontend/src/pages/FileCompression.tsx": "File compression page component that uploads images, performs client-side JPEG compression using canvas with adjustable quality slider, and displays size reduction statistics.",
+  "frontend/src/pages/FormatConversion.tsx": "Format conversion page component that uploads images and converts between PNG, JPEG, and WebP formats using client-side canvas rendering.",
+  "frontend/src/pages/Home.tsx": "Landing page displaying a hero section and grid of available tools (resize, convert, compress, metadata, batch processing) with navigation to tool-specific pages.",
+  "frontend/src/pages/ImageResize.tsx": "React component for image resizing functionality with file upload, dimension controls (with aspect ratio locking), preset size options, and client-side canvas-based resizing with download capability.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration defining custom color scheme using OKLCH color space (amber, teal, sidebar themes), extended border radius, animations (accordion), and container settings with typography and animation plugins.",
+  "project_state.json": "Project state tracking file documenting implemented features (homepage, file upload, image resize, format conversion, compression, metadata display, download) and pending backend storage feature request (AR-3)."
+}

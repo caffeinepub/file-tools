@@ -1,0 +1,201 @@
+{
+  "kind": "build_request",
+  "title": "Create file tools application with common file operations",
+  "projectName": "File Tools",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a homepage that displays a grid or list of available file tool operations including: file format conversion, file compression, image resizing, PDF operations, and text file utilities",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Homepage displays at least 5 different file tool categories",
+        "Each tool category is clearly labeled with an icon and description",
+        "Tools are organized in a visually clear grid or list layout"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement file upload functionality that allows users to drag-and-drop or browse to select files from their local system",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can drag and drop files into a designated upload area",
+        "Users can click to browse and select files from their file system",
+        "Upload area provides visual feedback during drag-over state",
+        "Selected files are displayed with filename and size information"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Create backend storage to temporarily store uploaded files for processing, with automatic cleanup of files older than 24 hours",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend can accept and store file uploads with metadata",
+        "Files are associated with unique identifiers",
+        "System automatically removes files after 24 hours",
+        "Storage tracks file upload timestamp"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Implement image resizing tool that allows users to resize images to custom dimensions or predefined sizes (thumbnail, small, medium, large)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload image files (PNG, JPEG, WebP)",
+        "Users can specify custom width and height",
+        "Predefined size options are available (e.g., 100x100, 800x600, 1920x1080)",
+        "Resized images can be downloaded",
+        "Original aspect ratio can be maintained or custom ratio applied"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Create file format conversion tool for common formats including image conversion (PNG to JPEG, JPEG to PNG, WebP conversions)",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload source files",
+        "Users can select target format from dropdown",
+        "Conversion processes the file and produces downloadable output",
+        "Supported formats include PNG, JPEG, and WebP for images"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement file compression tool that reduces file size while maintaining acceptable quality for images",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload files to compress",
+        "Users can select compression level or quality percentage",
+        "Compressed file shows size reduction percentage",
+        "Compressed files can be downloaded",
+        "Original and compressed file sizes are displayed for comparison"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Display file metadata and properties including filename, size, type, dimensions (for images), and upload timestamp",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "File metadata is displayed after upload",
+        "Image files show width and height dimensions",
+        "File size is shown in appropriate units (KB, MB)",
+        "Timestamp shows when file was uploaded"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement download functionality that allows users to download processed files with appropriate filename and format",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ],
+        "quotes": [
+          "Create an app for file tools"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Download button is available after file processing",
+        "Downloaded files have descriptive filenames indicating the operation performed",
+        "Files download with correct MIME type",
+        "Download initiates immediately when button is clicked"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Create a visually engaging interface with a creative design theme featuring modern, tool-focused aesthetics with bold geometric shapes, gradients in warm amber and teal tones, and clean typography that emphasizes utility and precision",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-user-1"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Interface uses a cohesive color palette with warm amber and teal accents",
+        "Typography is clean and legible with appropriate hierarchy",
+        "Layout uses geometric shapes and modern design patterns",
+        "Design conveys a sense of utility and technical precision",
+        "Visual style is consistent across all pages and components"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use single-actor Motoko backend architecture",
+    "Do not modify immutable frontend paths: useInternetIdentity.ts, useInternetIdentity.tsx, useActor.ts, main.tsx, and components/ui directory",
+    "File processing must occur in the backend using Motoko",
+    "Maximum file upload size should be reasonable for Internet Computer constraints"
+  ],
+  "nonGoals": [
+    "Real-time collaboration on files",
+    "Integration with third-party cloud storage services (Dropbox, Google Drive, etc.)",
+    "Video or audio file processing",
+    "Advanced PDF editing features beyond basic operations",
+    "User authentication beyond Internet Identity",
+    "File sharing or public links to uploaded files"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Geometric tool icon with amber and teal gradient for image resize tool (icon-resize.dim_128x128.png)",
+      "Geometric tool icon with amber and teal gradient for format conversion tool (icon-convert.dim_128x128.png)",
+      "Geometric tool icon with amber and teal gradient for compression tool (icon-compress.dim_128x128.png)",
+      "Abstract geometric hero background with warm amber and teal gradients (hero-bg.dim_1920x600.png)"
+    ],
+    "edits": []
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router configuration for all tool pages (home, resize, convert, compress) wrapped in a shared Layout component.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for backend operations including file upload, image resize, format conversion, file compression, and file download with proper error handling and cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Shared layout component with header navigation, tool branding with amber-to-teal gradient, and footer with attribution link including UTM parameters.",
+  "frontend/src/pages/Home.tsx": "Homepage displaying a hero section with background image and a grid of file tool cards (resize, convert, compress, metadata, batch) with icons and descriptions, plus a features section. Fixed Tailwind class conflict by using inline styles instead of conflicting hidden/flex classes.",
+  "frontend/src/pages/ImageResize.tsx": "Image resize tool page with file upload, dimension controls, aspect ratio lock, preset size buttons, client-side canvas-based resizing, and download functionality.",
+  "frontend/src/pages/FormatConversion.tsx": "Format conversion tool page supporting PNG, JPEG, and WebP with source format detection, target format selection, client-side canvas conversion, and download.",
+  "frontend/src/pages/FileCompression.tsx": "File compression tool page with quality slider, client-side JPEG compression using canvas, size comparison display showing reduction percentage, and download button.",
+  "frontend/src/components/FileUpload.tsx": "Reusable drag-and-drop file upload component with visual feedback, file browser button, upload progress display, and selected file information.",
+  "frontend/src/components/FileMetadata.tsx": "Component displaying file information including filename, size, dimensions (for images), and last modified date with icon indicators.",
+  "frontend/src/components/DownloadButton.tsx": "Reusable download button component that triggers file download from ExternalBlob with descriptive filenames based on operation type.",
+  "frontend/src/index.css": "Global styles with OKLCH color system defining custom amber and teal color tokens for both light and dark modes, plus Inter font family.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom amber and teal color utilities matching the tool-focused design theme."
+}
